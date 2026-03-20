@@ -1,4 +1,4 @@
-<?
+<?php
 global $template_factory;
 $this->set_layout($template_factory->open('layouts/base'));
 

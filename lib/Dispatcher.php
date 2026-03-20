@@ -2,7 +2,7 @@
 
 namespace Cliqr;
 
-class Dispatcher extends \Trails_Dispatcher
+class Dispatcher extends \PluginDispatcher
 {
     const CONTROLLER_NAMESPACE = '\\Cliqr\\';
 

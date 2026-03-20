@@ -2,7 +2,7 @@
     position: relative;
     margin-right: $margin;
 
-    &:before {
+    &::before {
         content: '';
         height: 0;
         width: 0;
@@ -12,7 +12,7 @@
         top: 50%;
     }
 
-    &:before {
+    &::before {
         border: $width solid rgba($color, 0);
         border-left-width: floor($width * 0.66);
         border-left-color: $color;
@@ -20,18 +20,40 @@
     }
 }
 
-ul.cliqr--navigation-task-groups > li.active {
-    background-color: $studip-base-color;
-    margin-left: -4px;
 
-    @include right-arrow(14px, $studip-base-color, -5px);
+#cliqr-studip-legacy {
+    ul.cliqr--navigation-task-groups > li.active {
+        background-color: var(--studip-base-color, $studip-base-color);
+        margin-left: -4px;
 
-    a {
-        color: $studip-white;
-        padding-left: 4px;
-        > i.cliqr--icon::before {
-            color: $studip-white !important;
+        @include right-arrow(14px, var(--studip-base-color, $studip-base-color), -5px);
+
+        a {
+            color: var(--white, $studip-white);
+            padding-left: 4px;
+
+            > i.cliqr--icon::before {
+                color: var(--white, $studip-white) !important;
+            }
         }
+    }
+}
+
+#cliqr-studip6 {
+    ul.cliqr--navigation-task-groups > li.active {
+        &::before {
+            background: var(--color--sidebar-marker-active-navigation, $studip-base-color);
+            display: block;
+            content: ' ';
+            position: absolute;
+            top: 0;
+            left: 4px;
+            width: 2px;
+            bottom: 0;
+        }
+        font-weight: bold;
+
+        position: relative;
     }
 }
 
@@ -42,8 +64,8 @@ ul.cliqr--navigation-task-groups > li.active {
         display: block;
         line-height: 2em;
 
-        &:before,
-        &:after {
+        &::before,
+        &::after {
             margin-left: -1px;
         }
     }
@@ -54,6 +76,7 @@ ul.cliqr--navigation-task-groups > li.active {
 }
 
 .cliqr--navigation-task-groups {
+    display: block !important;
     padding-left: 0;
     list-style: none;
 }

@@ -4,9 +4,9 @@
     "private": true,
     "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     "scripts": {
-        "build-dev": "webpack --config webpack.dev.js --mode development",
-        "build-prod": "webpack --config webpack.prod.js --mode production",
-        "watch": "webpack --config webpack.dev.js --mode development --watch",
+        "build-dev": "webpack --mode development",
+        "build-prod": "webpack --mode production",
+        "watch": "webpack --mode development --watch",
         "zip": "zip -r cliqr.zip app dist CliqrPlugin.php config.php lib LICENSE migrations plugin.manifest README.md screenshots vendor -x '*/.git/*'"
     },
     "devDependencies": {
@@ -18,7 +18,7 @@
         "babel-loader": "8.1.0",
         "backbone": "1.3.3",
         "backbone.marionette": "4.1.3",
-        "browserslist": "4.11.1",
+        "browserslist": "^4.28.1",
         "copy-webpack-plugin": "5.1.1",
         "core-js": "3.6.4",
         "css-loader": "3.4.2",

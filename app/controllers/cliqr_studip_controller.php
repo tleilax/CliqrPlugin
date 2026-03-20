@@ -2,11 +2,13 @@
 
 namespace Cliqr;
 
+use PluginDispatcher;
+
 /**
  * @property \CliqrPlugin $plugin
  * @property \Pimple      $container
  */
-abstract class CliqrStudipController extends \StudipController
+abstract class CliqrStudipController extends \PluginController
 {
     /**
      * @SuppressWarnings(PHPMD.CamelCaseMethodName)
@@ -14,8 +16,9 @@ abstract class CliqrStudipController extends \StudipController
      */
     public function before_filter(&$action, &$args)
     {
-        $this->plugin = $this->dispatcher->plugin;
-        $this->container = $this->dispatcher->container;
+        parent::before_filter($action, $args);
+
+        $this->container = $this->plugin->config;
     }
 
     /**
@@ -54,7 +57,7 @@ abstract class CliqrStudipController extends \StudipController
         $args = array_map('urlencode', $args);
         $args[0] = $toUrl;
 
-        return \PluginEngine::getURL($this->dispatcher->plugin, $params, implode('/', $args));
+        return \PluginEngine::getURL($this->plugin, $params, implode('/', $args));
     }
 
     /**
@@ -172,7 +175,8 @@ abstract class CliqrStudipController extends \StudipController
      */
     public function get_default_template($action)
     {
-        $class = array_pop(explode('\\', get_class($this)));
+        $chunks = explode('\\', get_class($this));
+        $class = array_pop($chunks);
         $controllerName =
             \Trails_Inflector::underscore(substr($class, 0, -10));
 
@@ -182,8 +186,8 @@ abstract class CliqrStudipController extends \StudipController
     protected function getKnownTypes()
     {
         return [
-            'multiple-choice' => '\\Cliqr\\TaskTypes\\MultipleChoice',
-            'scales' => '\\Cliqr\\TaskTypes\\Scales',
+            'multiple-choice' => \Cliqr\TaskTypes\MultipleChoice::class,
+            'scales' => \Cliqr\TaskTypes\Scales::class,
         ];
     }
 

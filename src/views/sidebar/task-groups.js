@@ -29,6 +29,7 @@ export default CollectionView.extend({
                 break
 
             case 'task-group':
+                this.$('.sidebar-navigation > li:not(:first-child,:last-child)').addClass('active')
                 taskGroup && taskGroup.trigger('select')
                 break
         }

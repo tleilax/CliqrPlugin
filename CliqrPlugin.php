@@ -82,18 +82,17 @@ class CliqrPlugin extends StudIPPlugin implements StandardPlugin, SystemPlugin
     {
         require_once __DIR__.'/vendor/autoload.php';
 
+        PageLayout::setBodyElementId(
+             explode('.', $GLOBALS['SOFTWARE_VERSION'])[0] >= 6 ? 'cliqr-studip6' : 'cliqr-studip-legacy'
+        );
+
         if (!$this->config) {
             $this->initialize();
         }
-        $trailsRoot = $this->getPluginPath().'/app';
-        $dispatcher = new \Cliqr\Dispatcher(
-            $trailsRoot,
-            rtrim(PluginEngine::getLink($this, [], null), '/'),
-            self::DEFAULT_CONTROLLER
-        );
-
-        $dispatcher->plugin = $this;
-        $dispatcher->container = $this->config;
+        $dispatcher = new \Cliqr\Dispatcher(app(), $this);
+        $dispatcher->trails_root = $this->getPluginPath() . '/app';
+        $dispatcher->trails_uri = rtrim(PluginEngine::getURL($this, [], null), '/');
+        $dispatcher->default_controller = self::DEFAULT_CONTROLLER;
 
         $dispatcher->dispatch($unconsumedPath);
     }
